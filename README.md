@@ -12,16 +12,30 @@ Tests:
 
 Output: a pytest HTML report. Remove your credentials before you push.
 
+## Project structure
+```
+.env.example
+.gitignore
+config.py
+main.py
+pages/base_page.py
+pages/dashboard_page.py
+pages/login_page.py
+pytest.ini
+requirements.txt
+tests/test_task17.py
+tests/test_zen_login.py
+```
+
 ## Setup & run
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env        # if the project uses credentials - fill it in
 playwright install chromium
-pytest            # add --headed to watch
+python main.py
+pytest                             # add --headed to watch; reports/report.html
 ```
 
-## Rules (from the task doc)
-- [ ] `.py` files with proper function names and comments
-- [ ] pytest HTML report generated (`reports/report.html`)
-- [ ] No real credentials committed (use `.env`)
-- [ ] Pushed to GitHub, repo URL pasted in the Zen portal
+## Notes
+- Put your Zen login in `.env` (`ZEN_USERNAME`, `ZEN_PASSWORD`). Tests that need it are skipped when it is missing.
